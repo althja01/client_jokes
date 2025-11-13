@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flask for Fun</title>
+    <link rel="icon" type="image/x-icon" href="smile.png">
+    <link rel="stylesheet" href="site.css">
+    <script src="main.js" defer></script>
+</head>
+
+<body>
+    <header class="section has-background-light">
+        <div class="container">
+            <h1 class="title is-3 has-text-centered">Pick the language, the category, and the number of jokes</h1>
+        </div>
+    </header>
+
+    <main class="section">
+        <div class="container">
+            <div class="box">
+                <form id="jokeForm" method="post" action="#">
+                    <!-- Language, Category, Number selectors -->
+                    <div class="field">
+                        <div class="columns is-multiline">
+                            <!-- Language -->
+                            <div class="column is-one-third">
+                                <label class="label" for="selLang">Language</label>
+                                <div class="control">
+                                    <div class="select is-fullwidth">
+                                        <select name="language" id="selLang">
+                                            <!-- Populated dynamically via JS -->
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Category -->
+                            <div class="column is-one-third">
+                                <label class="label" for="selCat">Category</label>
+                                <div class="control">
+                                    <div class="select is-fullwidth">
+                                        <select name="category" id="selCat">
+                                            <!-- Populated dynamically via JS -->
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Number -->
+                            <div class="column is-one-third">
+                                <label class="label" for="selNum">Number</label>
+                                <div class="control">
+                                    <div class="select is-fullwidth">
+                                        <select name="number" id="selNum">
+                                            <!-- Populated dynamically via JS -->
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Joke ID input -->
+                    <div class="field">
+                        <label class="label" for="jokeId">Joke ID (optional)</label>
+                        <div class="control">
+                            <input class="input" type="number" name="joke_id" id="jokeId" placeholder="Enter joke ID">
+                        </div>
+                    </div>
+
+                    <div class="field is-grouped is-grouped-centered">
+                        <div class="control">
+                            <button type="submit" class="button is-success" id="btnAmuse">Amuse me</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Joke results container -->
+            <div id="jokes" class="section"></div>
+        </div>
+    </main>
+
+    <script src="static/main.js"></script>
+</body>
+</html>
